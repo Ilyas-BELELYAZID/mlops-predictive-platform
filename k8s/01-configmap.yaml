@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mlops-api-config
+  namespace: mlops
+data:
+  MODEL_PATH: "/app/models/model.joblib"
+  METRICS_PATH: "/app/models/metrics.json"
+  MIN_ACCURACY: "0.85"

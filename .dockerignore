@@ -1,0 +1,13 @@
+.git/
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.flake8
+pytest.ini
+tests/
+k8s/
+requirements-dev.txt
+README.md
