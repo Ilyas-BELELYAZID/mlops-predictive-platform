@@ -41,7 +41,7 @@ def build_pipeline(random_state: int = 42) -> Pipeline:
                 "classifier",
                 RandomForestClassifier(
                     n_estimators=100,
-                    max_depth=6,
+                    max_depth=8,
                     random_state=random_state,
                 ),
             ),
