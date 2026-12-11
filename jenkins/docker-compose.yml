@@ -1,0 +1,25 @@
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mlops-jenkins
+    # Local lab convenience to avoid host /var/run/docker.sock GID permission issues.
+    # (In production, use rootless DinD/Kaniko or match the host docker group GID.)
+    user: "0:0"
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - minikube
+
+volumes:
+  jenkins_home:
+
+networks:
+  minikube:
+    external: true

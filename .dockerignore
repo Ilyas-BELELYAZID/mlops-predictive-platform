@@ -11,3 +11,6 @@ tests/
 k8s/
 requirements-dev.txt
 README.md
+jenkins/
+Jenkinsfile
+test-results.xml
