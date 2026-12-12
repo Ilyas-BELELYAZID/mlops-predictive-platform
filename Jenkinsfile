@@ -93,10 +93,16 @@ pipeline {
                             -t "${FULL_IMAGE}" \
                             -t "${LATEST_IMAGE}" \
                             .
-
-                        docker push "${FULL_IMAGE}"
-                        docker push "${LATEST_IMAGE}"
                     '''
+                    retry(3) {
+                        sh '''
+                            FULL_IMAGE="${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
+                            LATEST_IMAGE="${DOCKER_USER}/${IMAGE_NAME}:latest"
+
+                            docker push "${FULL_IMAGE}"
+                            docker push "${LATEST_IMAGE}"
+                        '''
+                    }
                 }
             }
             post {
@@ -131,7 +137,7 @@ pipeline {
                             | kubectl apply -f -
 
                         kubectl rollout status deployment/${K8S_DEPLOYMENT} \
-                            -n ${K8S_NAMESPACE} --timeout=120s
+                            -n ${K8S_NAMESPACE} --timeout=300s
                     '''
                 }
             }

@@ -1,7 +1,7 @@
 # ==========================================
 # Stage 1: Builder (Install runtime deps)
 # ==========================================
-FROM python:3.11-slim AS builder
+FROM python:3.13-slim AS builder
 
 WORKDIR /build
 
@@ -15,7 +15,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # ==========================================
 # Stage 2: Runtime (Lean, non-root image)
 # ==========================================
-FROM python:3.11-slim AS runtime
+FROM python:3.13-slim AS runtime
 
 ARG MODEL_VERSION=1.0.0
 
