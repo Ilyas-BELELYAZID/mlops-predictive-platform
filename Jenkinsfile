@@ -36,11 +36,12 @@ pipeline {
         stage('2. Setup Python Environment') {
             steps {
                 sh '''
-                    if [ ! -d ".venv" ]; then
+                    if [ ! -x ".venv/bin/pip" ]; then
+                        rm -rf .venv
                         python3 -m venv .venv
                     fi
-                    .venv/bin/pip install --upgrade pip
-                    .venv/bin/pip install -r requirements-dev.txt
+                    .venv/bin/python -m pip install --upgrade pip
+                    .venv/bin/python -m pip install -r requirements-dev.txt
                 '''
             }
         }
